@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Welcome Page</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+    }
+
+    h1 {
+      position: absolute;
+      top: 40%;
+      width: 100%;
+      text-align: center;
+      font-size: 3em;
+      color: white;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .balloon {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: red;
+      transform: rotate(-45deg);
+      animation: float 6s linear infinite;
+    }
+
+    .balloon::before,
+    .balloon::after {
+      content: '';
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .balloon::before {
+      top: -20px;
+      left: 0;
+    }
+
+    .balloon::after {
+      left: 20px;
+      top: 0;
+    }
+
+    @keyframes float {
+      0% {
+        bottom: -50px;
+        opacity: 1;
+        transform: translateX(0) rotate(-45deg);
+      }
+      100% {
+        bottom: 110%;
+        opacity: 0;
+        transform: translateX(100px) rotate(-45deg);
+      }
+    }
+
+    /* Different balloon positions */
+    .balloon:nth-child(1) { left: 10%; animation-duration: 5s; }
+    .balloon:nth-child(2) { left: 30%; animation-duration: 7s; }
+    .balloon:nth-child(3) { left: 50%; animation-duration: 6s; }
+    .balloon:nth-child(4) { left: 70%; animation-duration: 8s; }
+    .balloon:nth-child(5) { left: 90%; animation-duration: 5.5s; }
+
+  </style>
+</head>
+<body>
+
+  <h1>Welcome to My Community ❤️</h1>
+
+  <!-- Heart Balloons -->
+  <div class="balloon"></div>
+  <div class="balloon"></div>
+  <div class="balloon"></div>
+  <div class="balloon"></div>
+  <div class="balloon"></div>
+
+</body>
